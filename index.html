@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg: #f4f6f8;
-      --card: rgba(255, 255, 255, 0.94);
+      --card: rgba(255, 255, 255, 0.92);
       --text: #1c242b;
       --muted: #64748b;
       --line: #e2e8f0;
@@ -27,7 +27,7 @@
       min-height: 100vh;
     }
 
-    /* خلفية شفافة مرتبة بشعار المدرسة */
+    /* خلفية شفافة واضحة بشعار المدرسة */
     .bg-watermark {
       position: fixed;
       inset: 0;
@@ -36,10 +36,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      opacity: 0.055;
+      opacity: 0.13;
     }
     .bg-watermark svg {
-      width: min(560px, 78vw);
+      width: min(640px, 84vw);
       height: auto;
     }
 
@@ -49,58 +49,58 @@
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
-      padding: 10px 20px;
+      padding: 12px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
       z-index: 10;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
     }
     .logo-mini {
-      width: 34px;
-      height: 34px;
+      width: 56px;
+      height: 54px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       background: #f0fdfa;
-      border: 1px solid #ccfbf1;
-      border-radius: 8px;
-      padding: 3px;
+      border: 1.5px solid #99f6e4;
+      border-radius: 12px;
+      padding: 5px;
     }
     .logo-mini svg { width: 100%; height: 100%; }
 
-    .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
     .brand-title {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--primary);
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
     .brand-title span {
       background: #e6f4f1;
       color: var(--primary);
       font-size: 11px;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 99px;
       font-weight: 700;
     }
-    .brand-sub { font-size: 11.5px; color: var(--muted); }
+    .brand-sub { font-size: 12.5px; color: var(--muted); font-weight: 600; }
 
     .tabs { display: flex; gap: 8px; }
     .tab-btn {
-      padding: 8px 15px;
+      padding: 9px 16px;
       border: 1px solid var(--line);
       background: var(--bg);
       color: var(--text);
@@ -137,7 +137,7 @@
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
     .item-card {
       border: 1px solid var(--line);
-      background: #fff;
+      background: rgba(255, 255, 255, 0.96);
       border-radius: 10px;
       padding: 14px 12px;
       cursor: pointer;
@@ -260,16 +260,16 @@
 </head>
 <body>
 
-<!-- شعار الخلفية الشفاف -->
+<!-- شعار الخلفية الشفاف الواضح -->
 <div class="bg-watermark" aria-hidden="true">
   <svg viewBox="0 0 240 160" fill="none">
-    <path d="M25 112 H215" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
-    <path d="M120 112 C95 88 62 84 35 106 L52 46 L72 46" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M120 112 C145 88 178 84 205 106 L188 46 L168 46" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M25 112 H215" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M120 112 C95 88 62 84 35 106 L52 46 L72 46" stroke="#0f766e" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M120 112 C145 88 178 84 205 106 L188 46 L168 46" stroke="#0f766e" stroke-width="5" stroke-linejoin="round"/>
     <path d="M120 105 L95 28 L108 18 L120 82 Z" fill="#0f766e"/>
     <path d="M120 105 L145 28 L132 18 L120 82 Z" fill="#5f9ea0"/>
-    <circle cx="120" cy="68" r="5" fill="#0f766e"/>
-    <line x1="120" y1="73" x2="120" y2="108" stroke="#0f766e" stroke-width="3.5"/>
+    <circle cx="120" cy="68" r="6" fill="#0f766e"/>
+    <line x1="120" y1="74" x2="120" y2="108" stroke="#0f766e" stroke-width="4"/>
   </svg>
 </div>
 
@@ -277,12 +277,12 @@
   <div class="brand">
     <div class="logo-mini" title="المدارس السعودية في كوالالمبور">
       <svg viewBox="0 0 240 160" fill="none">
-        <path d="M25 112 H215" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
-        <path d="M120 112 C95 88 62 84 35 106 L52 46 L72 46" stroke="#0f766e" stroke-width="6" stroke-linejoin="round"/>
-        <path d="M120 112 C145 88 178 84 205 106 L188 46 L168 46" stroke="#0f766e" stroke-width="6" stroke-linejoin="round"/>
-        <path d="M120 105 L95 28 L108 18 L120 82 Z" fill="#0f766e"/>
-        <path d="M120 105 L145 28 L132 18 L120 82 Z" fill="#5f9ea0"/>
-        <circle cx="120" cy="68" r="7" fill="#0f766e"/>
+        <path d="M22 114 H218" stroke="#0f766e" stroke-width="8" stroke-linecap="round"/>
+        <path d="M120 114 C94 88 60 84 32 108 L50 44 L72 44" stroke="#0f766e" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M120 114 C146 88 180 84 208 108 L190 44 L168 44" stroke="#0f766e" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M120 106 L93 26 L108 15 L120 82 Z" fill="#0f766e"/>
+        <path d="M120 106 L147 26 L132 15 L120 82 Z" fill="#5f9ea0"/>
+        <circle cx="120" cy="68" r="8" fill="#0f766e"/>
       </svg>
     </div>
     <div class="brand-text">
