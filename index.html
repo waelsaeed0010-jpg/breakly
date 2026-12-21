@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg: #f4f6f8;
-      --card: rgba(255, 255, 255, 0.92);
+      --card: rgba(255, 255, 255, 0.93);
       --text: #1c242b;
       --muted: #64748b;
       --line: #e2e8f0;
@@ -27,7 +27,6 @@
       min-height: 100vh;
     }
 
-    /* خلفية شفافة واضحة بشعار المدرسة */
     .bg-watermark {
       position: fixed;
       inset: 0;
@@ -36,11 +35,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      opacity: 0.13;
+      padding: 24px;
     }
-    .bg-watermark svg {
-      width: min(640px, 84vw);
-      height: auto;
+    .bg-watermark img {
+      width: min(680px, 88vw);
+      max-height: 70vh;
+      object-fit: contain;
+      opacity: 0.14;
+      filter: grayscale(15%);
+      border-radius: 18px;
     }
 
     header, main { position: relative; z-index: 1; }
@@ -49,7 +52,7 @@
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
-      padding: 12px 22px;
+      padding: 10px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -60,24 +63,29 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .logo-mini {
-      width: 56px;
-      height: 54px;
-      flex-shrink: 0;
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo-box {
+      height: 62px;
+      min-width: 110px;
+      max-width: 210px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f0fdfa;
-      border: 1.5px solid #99f6e4;
-      border-radius: 12px;
-      padding: 5px;
+      background: #f4f5f6;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 4px 8px;
+      overflow: hidden;
     }
-    .logo-mini svg { width: 100%; height: 100%; }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .logo-fallback {
+      display: none;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      line-height: 1.3;
+    }
 
     .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
     .brand-title {
@@ -260,30 +268,21 @@
 </head>
 <body>
 
-<!-- شعار الخلفية الشفاف الواضح -->
 <div class="bg-watermark" aria-hidden="true">
-  <svg viewBox="0 0 240 160" fill="none">
-    <path d="M25 112 H215" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
-    <path d="M120 112 C95 88 62 84 35 106 L52 46 L72 46" stroke="#0f766e" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M120 112 C145 88 178 84 205 106 L188 46 L168 46" stroke="#0f766e" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M120 105 L95 28 L108 18 L120 82 Z" fill="#0f766e"/>
-    <path d="M120 105 L145 28 L132 18 L120 82 Z" fill="#5f9ea0"/>
-    <circle cx="120" cy="68" r="6" fill="#0f766e"/>
-    <line x1="120" y1="74" x2="120" y2="108" stroke="#0f766e" stroke-width="4"/>
-  </svg>
+  <img src="school-logo.png" alt="" onerror="this.style.display='none'" />
 </div>
 
 <header>
   <div class="brand">
-    <div class="logo-mini" title="المدارس السعودية في كوالالمبور">
-      <svg viewBox="0 0 240 160" fill="none">
-        <path d="M22 114 H218" stroke="#0f766e" stroke-width="8" stroke-linecap="round"/>
-        <path d="M120 114 C94 88 60 84 32 108 L50 44 L72 44" stroke="#0f766e" stroke-width="7" stroke-linejoin="round"/>
-        <path d="M120 114 C146 88 180 84 208 108 L190 44 L168 44" stroke="#0f766e" stroke-width="7" stroke-linejoin="round"/>
-        <path d="M120 106 L93 26 L108 15 L120 82 Z" fill="#0f766e"/>
-        <path d="M120 106 L147 26 L132 15 L120 82 Z" fill="#5f9ea0"/>
-        <circle cx="120" cy="68" r="8" fill="#0f766e"/>
-      </svg>
+    <div class="logo-box" title="المدارس السعودية في كوالالمبور">
+      <img
+        src="school-logo.png"
+        alt="المدارس السعودية في كوالالمبور - SAUDI SCHOOLS KUALA LUMPUR"
+        onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';"
+      />
+      <div id="logoFallback" class="logo-fallback">
+        المدارس السعودية<br/>في كوالالمبور
+      </div>
     </div>
     <div class="brand-text">
       <div class="brand-title">Breakly <span>مقصف المدرسة</span></div>
@@ -291,8 +290,8 @@
     </div>
   </div>
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('student')">شاشة الآيباد</button>
-    <button class="tab-btn" onclick="switchTab('seller')">
+    <button type="button" class="tab-btn active" onclick="switchTab('student')">شاشة الآيباد</button>
+    <button type="button" class="tab-btn" onclick="switchTab('seller')">
       شاشة البائع <span id="pendingBadge" class="badge" style="display:none">0</span>
     </button>
   </div>
@@ -309,10 +308,10 @@
       <div class="panel">
         <h2>تفاصيل الطلب</h2>
         <form id="orderForm">
-          <label>اسمك والفصل</label>
-          <input id="studentName" type="text" required placeholder="مثال: خالد - 2/ب" />
+          <label for="studentName">اسمك والفصل</label>
+          <input id="studentName" type="text" required placeholder="مثال: هيثم - 2/ب" />
 
-          <label>متى تبي تستلمه؟</label>
+          <label for="pickupSlot">متى تبي تستلمه؟</label>
           <select id="pickupSlot">
             <option value="بعد الحصة الأولى (07:45)">بعد الحصة الأولى (07:45)</option>
             <option value="بعد الحصة الثانية (08:30)" selected>بعد الحصة الثانية (08:30)</option>
@@ -321,7 +320,7 @@
             <option value="بعد الحصة الخامسة (11:30)">بعد الحصة الخامسة (11:30)</option>
           </select>
 
-          <label>ملاحظات للبائع (اختياري)</label>
+          <label for="notes">ملاحظات للبائع (اختياري)</label>
           <textarea id="notes" rows="2" placeholder="اكتب أي تعديل على الطلب..."></textarea>
           <div class="chips">
             <button type="button" class="chip" onclick="addNote('حار')">حار</button>
@@ -370,8 +369,8 @@
     <div class="seller-toolbar">
       <h2 style="margin:0; font-size:16px;">الطلبات الواردة</h2>
       <div class="seller-toolbar-actions">
-        <button class="btn-sm clear-btn" onclick="clearDone()">حذف المسلّمة</button>
-        <button class="btn-sm" onclick="lockSeller()">قفل شاشة البائع</button>
+        <button type="button" class="btn-sm clear-btn" onclick="clearDone()">حذف المسلّمة</button>
+        <button type="button" class="btn-sm" onclick="lockSeller()">قفل شاشة البائع</button>
       </div>
     </div>
 
@@ -401,11 +400,20 @@
   let orders = JSON.parse(localStorage.getItem('breakly_orders') || '[]');
   let orderCounter = parseInt(localStorage.getItem('breakly_counter') || '101', 10);
 
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function renderMenu() {
     const grid = document.getElementById('menuGrid');
     grid.innerHTML = MENU.map(item => `
       <div class="item-card" onclick="addToCart(${item.id})">
-        <div class="item-name">${item.name}</div>
+        <div class="item-name">${escapeHTML(item.name)}</div>
         <div class="item-price">${formatRM(item.price)}</div>
       </div>
     `).join('');
@@ -413,6 +421,7 @@
 
   function addToCart(id) {
     const item = MENU.find(m => m.id === id);
+    if (!item) return;
     const existing = cart.find(c => c.id === id);
     if (existing) {
       existing.qty += 1;
@@ -443,7 +452,7 @@
       total += lineTotal;
       return `
         <div class="cart-row">
-          <span>${item.name} × ${item.qty}</span>
+          <span>${escapeHTML(item.name)} × ${item.qty}</span>
           <span>
             ${formatRM(lineTotal)}
             <button type="button" onclick="removeFromCart(${item.id})">×</button>
@@ -462,7 +471,9 @@
 
   function playBeep() {
     try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sine';
@@ -471,7 +482,10 @@
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start();
-      setTimeout(() => osc.stop(), 180);
+      setTimeout(() => {
+        osc.stop();
+        ctx.close();
+      }, 180);
     } catch (e) {}
   }
 
@@ -557,20 +571,20 @@
     }
 
     container.innerHTML = `<div class="orders-grid">` + orders.map(o => `
-      <div class="order-card ${o.status}">
+      <div class="order-card ${escapeHTML(o.status)}">
         <div class="order-top">
-          <span class="order-num">#${o.id} — ${o.student}</span>
-          <span class="order-time">${o.slot}</span>
+          <span class="order-num">#${escapeHTML(o.id)} — ${escapeHTML(o.student)}</span>
+          <span class="order-time">${escapeHTML(o.slot)}</span>
         </div>
         <div class="order-items">
-          ${o.items.join(' • ')}<br/>
-          <strong>الإجمالي: ${formatRM(o.total)}</strong> <small style="color:#64748b">(${o.createdAt})</small>
+          ${o.items.map(escapeHTML).join(' • ')}<br/>
+          <strong>الإجمالي: ${formatRM(o.total)}</strong> <small style="color:#64748b">(${escapeHTML(o.createdAt)})</small>
         </div>
-        ${o.notes ? `<div class="order-note">ملاحظة: ${o.notes}</div>` : ''}
+        ${o.notes ? `<div class="order-note">ملاحظة: ${escapeHTML(o.notes)}</div>` : ''}
         <div class="order-actions">
-          ${o.status === 'pending' ? `<button class="btn-sm ready-btn" onclick="setStatus(${o.id}, 'ready')">تم التجهيز</button>` : ''}
-          ${o.status === 'ready' ? `<button class="btn-sm" onclick="setStatus(${o.id}, 'done')">تم التسليم</button>` : ''}
-          ${o.status === 'done' ? `<button class="btn-sm" disabled>مسلّم</button>` : ''}
+          ${o.status === 'pending' ? `<button type="button" class="btn-sm ready-btn" onclick="setStatus(${o.id}, 'ready')">تم التجهيز</button>` : ''}
+          ${o.status === 'ready' ? `<button type="button" class="btn-sm" onclick="setStatus(${o.id}, 'done')">تم التسليم</button>` : ''}
+          ${o.status === 'done' ? `<button type="button" class="btn-sm" disabled>مسلّم</button>` : ''}
         </div>
       </div>
     `).join('') + `</div>`;
